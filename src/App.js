@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useContext } from 'react';
+import AuthProvider, { AuthContext } from './context/AuthContext';
+import AppNavbar from './components/AppNavbar';
 
-function App() {
+const MainApp = () => {
+  const { isLoggedIn, user, login, logout } = useContext(AuthContext);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AppNavbar
+      isLoggedIn={isLoggedIn}
+      user={user}
+      login={login}
+      logout={logout}
+    />
   );
-}
+};
+
+const App = () => {
+  return (
+    <AuthProvider>
+      <MainApp />
+    </AuthProvider>
+  );
+};
 
 export default App;
